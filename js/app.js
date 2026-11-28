@@ -57,6 +57,21 @@
     const a = Figur.ciz(s, h); s._anim = a; if (!statik) aktifFigurler.add(a);
     return s;
   }
+  // 3D video (Blender render) varsa onu, yoksa çubuk figürü göster
+  function hareketGorsel(id) {
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, loop: true, autoplay: true, playsInline: true, preload: 'auto' });
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.className = 'hvideo'; v.poster = 'video/' + id + '.jpg'; v.src = 'video/' + id + '.mp4';
+    v.addEventListener('error', () => { const s = figurSvg(id); v.replaceWith(s); }, { once: true });
+    v.play?.().catch(() => { });
+    return v;
+  }
+  function kucukResim(id) {
+    const i = new Image(); i.loading = 'lazy'; i.alt = ''; i.className = 'hmini'; i.src = 'video/' + id + '.jpg';
+    i.addEventListener('error', () => i.replaceWith(figurSvg(id, true)), { once: true });
+    return i;
+  }
   function figurleriDurdur() { for (const a of aktifFigurler) a.durdur(); aktifFigurler.clear(); }
 
   // ---------- sayfalar ----------
@@ -81,7 +96,7 @@
     const doz = d.tekrar ? `${d.set} × ${d.tekrar} tekrar` : `${d.set} × ${d.sure} sn`;
     const b = document.createElement('button'); b.className = 'satir'; b.type = 'button';
     b.innerHTML = `<span class="mini"></span><span class="metin"><b>${esc(h.ad)}</b><span class="soluk kucuk">${doz}${d.tarafBasina ? ' · her taraf' : ''}${ek}</span></span><span class="ok" aria-hidden="true">›</span>`;
-    b.querySelector('.mini').appendChild(figurSvg(id, true));
+    b.querySelector('.mini').appendChild(kucukResim(id));
     b.addEventListener('click', () => detayAc(id));
     return b;
   }
@@ -239,14 +254,14 @@
       <div class="dikkat"><b>Dikkat:</b> ${esc(h.dikkat)}</div>
       <button class="btn tam" data-tek>Sadece bunu yap</button>
       ${h.kaynaklar?.length ? `<p class="soluk kucuk">Kaynak: ${h.kaynaklar.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--soluk)">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join(', ')}</p>` : ''}`;
-    const dsvg = figurSvg(id); aktifFigurler.delete(dsvg._anim); detayAnim = dsvg._anim; $('.sahne', ic).appendChild(dsvg);
+    $('.sahne', ic).appendChild(hareketGorsel(id)); detayAnim = null;
     $('.kapat', ic).addEventListener('click', () => dlgDetay.close());
     $('[data-tek]', ic).addEventListener('click', () => { dlgDetay.close(); oynat([id], { tur: 'tek', ad: h.ad }); });
     dlgDetay.showModal(); ic.scrollTop = 0;
   }
   dlgDetay.addEventListener('click', e => { if (e.target === dlgDetay) dlgDetay.close(); });
   let detayAnim = null;
-dlgDetay.addEventListener('close', () => { detayAnim?.durdur(); detayAnim = null; });
+dlgDetay.addEventListener('close', () => { detayAnim?.durdur(); detayAnim = null; $('#detayIc video')?.pause(); });
 
   // ---------- oynatıcı ----------
   const dlgO = $('#oynatici');
@@ -295,7 +310,7 @@ dlgDetay.addEventListener('close', () => { detayAnim?.durdur(); detayAnim = null
       <div class="oyn-alt">${a.tip === 'is' && a.tekrar
         ? `<button class="btn ikincil" data-nasil>Nasıl?</button><button class="btn" data-ileri>Seti bitirdim</button>`
         : `<button class="btn ikincil" data-dur>${O.durdu ? 'Devam' : 'Duraklat'}</button><button class="btn ${a.tip === 'is' ? '' : 'mavi'}" data-ileri>${a.tip === 'is' ? 'Bitir' : 'Atla'}</button>`}</div>`;
-    $('.sahne', ic).appendChild(figurSvg(a.id));
+    $('.sahne', ic).appendChild(hareketGorsel(a.id));
     $('[data-cik]', ic).addEventListener('click', () => { if (confirm('Antrenmandan çıkılsın mı? Bu antrenman kaydedilmez.')) kapatO(); });
     $('[data-ileri]', ic).addEventListener('click', () => { O.i++; adimGoster(); });
     $('[data-nasil]', ic)?.addEventListener('click', () => detayAc(a.id));

@@ -162,5 +162,22 @@
     return { durdur() { dur = true; cancelAnimationFrame(raf); } };
   }
 
-  window.Figur = { ciz };
+  // 3D çizici için: aynı zamanlama ve pozla, zemine oturtulmuş eklemleri verir
+  function eklemler(hareket) {
+    const on = hareket.gorunum === 'on', ref = ortala(hareket);
+    const kf = hareket.kf, n = kf.length, adim = (hareket.hiz || 1.3) * 1000, bekle = hareket.bekle ?? 0.35;
+    function poz(t) {
+      if (n === 1) return kf[0];
+      const toplam = t / adim, i = Math.floor(toplam) % n, f = toplam - Math.floor(toplam);
+      let u = Math.min(1, Math.max(0, (f - bekle / 2) / (1 - bekle)));
+      u = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      return karistir(kf[i], kf[(i + 1) % n], u);
+    }
+    return {
+      on, ref, n, adim, ZEMIN, L,
+      at(t) { const p = poz(t), j = hesapla(p, on); yerlestir(j, hareket, ref); j.poz = p; return j; },
+    };
+  }
+
+  window.Figur = { ciz, eklemler };
 })();

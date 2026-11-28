@@ -117,6 +117,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur
 .kapat { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); font-size: 18px; flex: none; }
 .sahne { background: rgba(0, 0, 0, .28); border-radius: 18px; border: 1px solid var(--gline); }
 .sahne svg.figur { width: 100%; display: block; }
+.sahne video.hvideo { width: 100%; display: block; aspect-ratio: 800 / 620; object-fit: cover; border-radius: 17px; background: #9ea29e; }
+.satir .mini { overflow: hidden; }
+.satir .mini img.hmini { width: 100%; height: 100%; object-fit: cover; display: block; }
 .doz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
 .doz div { background: rgba(255, 255, 255, .05); border-radius: 12px; padding: 8px 4px; }
 .doz b { display: block; font-size: 18px; color: var(--lime); }
@@ -149,6 +152,8 @@ svg.kas { width: 100%; display: block; }
 .oyn .sahne { flex: 1; min-height: 0; display: grid; place-items: center; }
 .oyn .sahne { position: relative; overflow: hidden; }
 .oyn .sahne svg.figur { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oyn .sahne:has(video.hvideo) { background: linear-gradient(#bcc1bb 0%, #c3c7c1 35%, #e8e8e8 70%, #ebebeb 100%); }
+.oyn .sahne video.hvideo { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 17px; background: transparent; }
 .oyn-bilgi { text-align: center; display: flex; flex-direction: column; gap: 6px; }
 .oyn-bilgi h2 { font-size: 24px; }
 .sayac { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--lime); }
