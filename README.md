@@ -3,6 +3,16 @@
 Ekipmansız, evde kendi ağırlığınla başlangıç antrenmanı. Sabah ve akşam 20 dakika.
 Kurulum yok: tarayıcıda aç, telefonun ana ekranına ekle. Bir Quenfro uygulaması.
 
+**Aç ve kullan:** https://siborgafro.github.io/bas/
+
+## Kurulum
+
+Uygulama mağazası yok; tarayıcıdan ana ekrana eklenir ve internetsiz de açılır.
+
+- **iPhone:** Safari'de aç → Paylaş → **Ana Ekrana Ekle**.
+- **Android:** Chrome'da aç → menü → **Uygulamayı yükle**.
+- **Windows / Mac:** Chrome ya da Edge'de aç → adres çubuğundaki **Yükle** simgesi.
+
 ## Neler var
 
 - **Bugün:** her gün sabah ve akşam için 20 dakikalık program (A/B dönüşümlü), haftalık şerit.
@@ -40,3 +50,13 @@ sonra `http://localhost:8812`.
 ## Uyarı
 
 İçerik genel bilgilendirme amaçlıdır, tıbbi tavsiye yerine geçmez. Ağrı ciddiyse doktora git.
+
+## English
+
+Bas! is a Turkish, equipment-free bodyweight workout app for beginners that installs to the
+home screen (PWA). Morning and evening 20-minute routines, 31 animated exercises with a muscle
+map, a desk-worker relief section and a daily streak. Data stays on the device.
+
+---
+
+Bir Quenfro uygulaması.
