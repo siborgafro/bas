@@ -1,0 +1,11 @@
+.figur path, .figur line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.figur .fz { stroke: rgba(242, 242, 234, .18); stroke-width: 1.5; }
+.figur .fs { fill: rgba(242, 242, 234, .14); }
+.figur .fsl { stroke: rgba(242, 242, 234, .28); stroke-width: 3; }
+.figur .fg path, .figur .fy path { stroke: #f2f2ea; stroke-width: 5.5; }
+.figur .fu path { stroke: rgba(242, 242, 234, .38); stroke-width: 5.5; }
+.figur.on .fu path { stroke: #f2f2ea; }
+.figur .fb { fill: #121414; stroke: #f2f2ea; stroke-width: 4; }
+.figur path.fv { stroke: #c6f432 !important; }
+.figur .fu path.fv { stroke: rgba(198, 244, 50, .5) !important; }
+.figur.on .fu path.fv { stroke: #c6f432 !important; }

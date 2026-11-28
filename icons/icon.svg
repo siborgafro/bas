@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Bas!</title>
+  <rect width="120" height="120" rx="27" fill="#121414"/>
+  <path fill="#c6f432" fill-rule="evenodd" d="M18 26H54C68 26 76 34 76 44C76 51 72 56 66 58C74 60 79 66 79 75C79 86 70 94 56 94H18Z M34 39H51C56 39 59 42 59 46C59 50 56 53 51 53H34Z M34 65H53C59 65 62 68 62 73C62 78 59 81 53 81H34Z"/>
+  <rect x="88" y="26" width="12" height="48" rx="5" fill="#f2f2ea"/>
+  <circle cx="94" cy="87" r="7" fill="#f2f2ea"/>
+</svg>
