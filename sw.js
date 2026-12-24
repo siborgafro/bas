@@ -1,4 +1,4 @@
-const C = 'bas-v2';
+const C = 'bas-v3';
 const F = ['./', './index.html', './manifest.webmanifest', './css/app.css', './css/figur.css',
   './js/veri.js', './js/pozlar.js', './js/figur.js', './js/kas.js', './js/app.js',
   './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];

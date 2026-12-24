@@ -223,14 +223,14 @@
       catch { alert('Bu dosya Bas! yedeği gibi görünmüyor.'); }
     });
     $('#sifirla').addEventListener('click', () => { if (confirm('Tüm antrenman geçmişi ve serin silinsin mi? Geri alınamaz.')) { D = { oturumlar: [], ayar: D.ayar, secim: {}, onay: true }; kaydet(); git('ilerleme'); } });
-    ekran.insertAdjacentHTML('beforeend', `<p class="soluk kucuk" style="text-align:center">Bas! · Quenfro · içerik genel bilgilendirme amaçlıdır</p>`);
+    ekran.insertAdjacentHTML('beforeend', `<p class="soluk kucuk" style="text-align:center">Bas! · Duldalab · içerik genel bilgilendirme amaçlıdır</p>`);
   }
 
   function indir(blob, ad) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
   function takvim() {
     const yarin = gunEkle(bugun(), 0).replace(/-/g, '');
     const ev = (ad, saat, metin) => { const s = saat.replace(':', '') + '00'; return ['BEGIN:VEVENT', `UID:bas-${ad}-${Date.now()}@bas`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, `DTSTART:${yarin}T${s}`, 'DURATION:PT20M', 'RRULE:FREQ=DAILY', `SUMMARY:Bas! ${metin}`, 'DESCRIPTION:20 dakika\\, ekipman yok. Hadi bas\\, bi set daha.', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Bas!', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'); };
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Quenfro//Bas//TR', 'CALSCALE:GREGORIAN', ev('sabah', D.ayar.sabah, 'sabah seti ☀️'), ev('aksam', D.ayar.aksam, 'akşam seti 🌙'), 'END:VCALENDAR'].join('\r\n');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Duldalab//Bas//TR', 'CALSCALE:GREGORIAN', ev('sabah', D.ayar.sabah, 'sabah seti ☀️'), ev('aksam', D.ayar.aksam, 'akşam seti 🌙'), 'END:VCALENDAR'].join('\r\n');
     indir(new Blob([ics], { type: 'text/calendar' }), 'bas-hatirlatici.ics');
   }
 

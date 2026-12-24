@@ -1,7 +1,7 @@
 # Bas!
 
 Ekipmansız, evde kendi ağırlığınla başlangıç antrenmanı. Sabah ve akşam 20 dakika.
-Kurulum yok: tarayıcıda aç, telefonun ana ekranına ekle. Bir Quenfro uygulaması.
+Kurulum yok: tarayıcıda aç, telefonun ana ekranına ekle. Bir Duldalab uygulaması.
 
 **Aç ve kullan:** https://siborgafro.github.io/bas/
 
@@ -59,4 +59,4 @@ map, a desk-worker relief section and a daily streak. Data stays on the device.
 
 ---
 
-Bir Quenfro uygulaması.
+Bir Duldalab uygulaması.
